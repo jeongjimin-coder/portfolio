@@ -338,6 +338,39 @@ footer a:hover{color:var(--ink)}
  .mascot{transition:none}.mascot .part{opacity:1;transform:none;transition:none}
  .mascot .bubble{transition:none}
 }
+
+/* --- mascot FAQ chatbot --- */
+.mascot.show{pointer-events:auto;cursor:pointer}
+.mascot:focus-visible{outline:3px solid #1db954;outline-offset:6px;border-radius:18px}
+.chat-panel{position:fixed;right:26px;bottom:196px;z-index:60;width:min(360px,calc(100vw - 32px));max-height:min(560px,calc(100dvh - 230px));
+ display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;
+ box-shadow:0 24px 60px rgba(17,17,17,.22);opacity:0;transform:translateY(16px) scale(.96);transform-origin:100% 100%;
+ pointer-events:none;transition:opacity .28s ease,transform .28s cubic-bezier(.34,1.35,.64,1)}
+.chat-panel.open{opacity:1;transform:none;pointer-events:auto}
+.chat-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#0b5d3b;color:#fff}
+.chat-head .chat-avatar{width:34px;height:34px;border-radius:11px;background:#1db954;display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.chat-head h3{margin:0;font-size:1rem;line-height:1.2}
+.chat-head p{margin:2px 0 0;font-size:.78rem;opacity:.82}
+.chat-close{margin-left:auto;width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:1.15rem;cursor:pointer}
+.chat-close:hover{background:rgba(255,255,255,.3)}
+.chat-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f7f8f7;min-height:180px}
+.chat-msg{max-width:84%;padding:10px 13px;border-radius:16px;font-size:.92rem;line-height:1.55;white-space:pre-wrap;word-break:keep-all}
+.chat-msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.chat-msg.me{align-self:flex-end;background:#0b5d3b;color:#fff;border-bottom-right-radius:5px}
+.chat-msg.typing::after{content:"▍";color:#1db954;animation:chatCaret .7s steps(1) infinite}
+@keyframes chatCaret{50%{opacity:0}}
+.chat-qs{padding:12px 14px 14px;border-top:1px solid var(--line);background:#fff}
+.chat-qs p{margin:0 0 9px;font-size:.78rem;font-weight:700;color:var(--muted,#666)}
+.chat-q-list{display:flex;flex-wrap:wrap;gap:7px}
+.chat-q{border:1px solid #bcd8c7;background:#eef7f1;color:#0b5d3b;border-radius:999px;padding:7px 12px;font:inherit;font-size:.84rem;font-weight:650;cursor:pointer;transition:transform .16s ease,background .16s ease,color .16s ease}
+.chat-q:hover{background:#0b5d3b;color:#fff;transform:translateY(-2px)}
+.chat-q:disabled{opacity:.45;cursor:wait;transform:none}
+@media (max-width:860px){
+ .chat-panel{right:14px;bottom:158px;max-height:calc(100dvh - 190px)}
+}
+@media (prefers-reduced-motion:reduce){
+ .chat-panel{transition:none}.chat-msg.typing::after{animation:none}
+}
 </style>
 </head>
 <body>
@@ -621,8 +654,8 @@ footer a:hover{color:var(--ink)}
 </template>
 
 
-<div class="mascot" id="mascot" aria-hidden="true">
-  <div class="bubble" id="mascotBubble">안녕하세요, 정지민입니다!</div>
+<div class="mascot" id="mascot" role="button" tabindex="0" aria-label="정지민에게 궁금한 점 물어보기" aria-haspopup="dialog" aria-expanded="false">
+  <div class="bubble" id="mascotBubble">궁금한 게 있으면 저를 눌러보세요!</div>
   <svg viewBox="0 0 120 150" role="img">
     <g class="bob">
       <g class="part p-legs">
@@ -665,6 +698,35 @@ footer a:hover{color:var(--ink)}
       </g>
     </g>
   </svg>
+</div>
+
+<script type="application/json" id="faqData">
+[
+  {"q":"몇 살이에요?","a":"2000년생이에요."},
+  {"q":"대학교는 어디예요?","a":"순천대학교를 졸업했어요."},
+  {"q":"학과는요?","a":"컴퓨터공학과예요."},
+  {"q":"경력은 어떻게 돼요?","a":"ECM 금융권 솔루션 5년차예요. 은행·카드사의 문서·이미지 시스템을 개발해 왔어요."},
+  {"q":"기술 스택은요?","a":"Java와 Spring Boot, MyBatis를 주로 쓰고, Vue 3와 TypeScript로 화면도 만들어요. 데이터베이스는 Oracle, PostgreSQL, DB2를 다뤄봤어요."},
+  {"q":"대표 프로젝트는요?","a":"네이버 클론코딩, ECM·EDM 솔루션 개발, 암복호화 모듈 개발이 있어요. 대표 프로젝트 카드에서 자세히 볼 수 있어요."},
+  {"q":"ECM이 뭐예요?","a":"기업의 문서와 이미지를 등록·분류·보관·검색하는 솔루션이에요. 금융권에서는 신분증이나 계약서 같은 문서를 안전하게 관리할 때 써요."},
+  {"q":"연락처 알려주세요","a":"GitHub에서 코드와 작업 기록을 확인할 수 있어요.\ngithub.com/jeongjimin-coder"}
+]
+</script>
+
+<div class="chat-panel" id="chatPanel" role="dialog" aria-modal="false" aria-labelledby="chatTitle" aria-hidden="true">
+  <div class="chat-head">
+    <div class="chat-avatar" aria-hidden="true">지민</div>
+    <div>
+      <h3 id="chatTitle">지민이에게 물어보기</h3>
+      <p>궁금한 질문을 눌러보세요</p>
+    </div>
+    <button class="chat-close" id="chatClose" type="button" aria-label="챗봇 닫기">×</button>
+  </div>
+  <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+  <div class="chat-qs">
+    <p>자주 묻는 질문</p>
+    <div class="chat-q-list" id="chatQList"></div>
+  </div>
 </div>
 </main>
 </div>
@@ -823,7 +885,7 @@ if(timeline){
   var mascot=document.getElementById("mascot");
   var bubble=document.getElementById("mascotBubble");
   if(!mascot) return;
-  var messages={career:"금융권 현장 경력이에요!",projects:"직접 만든 프로젝트예요. 눌러보세요!",skills:"주로 쓰는 기술이에요.",contact:"연락 기다릴게요!"};
+  var messages={career:"금융권 현장 경력이에요. 궁금한 게 있으면 저를 눌러보세요!",projects:"직접 만든 프로젝트예요. 궁금한 게 있으면 저를 눌러보세요!",skills:"주로 쓰는 기술이에요. 궁금한 게 있으면 저를 눌러보세요!",contact:"궁금한 게 있으면 저를 눌러보세요!"};
   var ticking=false;
   function onScroll(){
     var y=window.scrollY||0;
@@ -841,6 +903,87 @@ if(timeline){
   },{rootMargin:"-35% 0px -55% 0px"});
   ["career","projects","skills","contact"].forEach(function(id){
     var el=document.getElementById(id); if(el) secIO.observe(el);
+  });
+})();
+
+/* --- mascot FAQ chatbot --- */
+(function(){
+  var mascot=document.getElementById("mascot");
+  var panel=document.getElementById("chatPanel");
+  var msgs=document.getElementById("chatMsgs");
+  var qList=document.getElementById("chatQList");
+  var closeBtn=document.getElementById("chatClose");
+  var dataEl=document.getElementById("faqData");
+  if(!mascot||!panel||!msgs||!qList||!dataEl) return;
+  var faq=[];
+  try{ faq=JSON.parse(dataEl.textContent); }catch(e){ faq=[]; }
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var greeted=false, typing=false, timer=null;
+
+  function scrollDown(){ msgs.scrollTop=msgs.scrollHeight; }
+  function addMsg(text,who){
+    var d=document.createElement("div");
+    d.className="chat-msg "+who;
+    d.textContent=text;
+    msgs.appendChild(d); scrollDown();
+    return d;
+  }
+  function setDisabled(v){
+    var btns=qList.querySelectorAll(".chat-q");
+    for(var i=0;i<btns.length;i++) btns[i].disabled=v;
+  }
+  function answer(text){
+    if(reduce){ addMsg(text,"bot"); return; }
+    typing=true; setDisabled(true);
+    var d=addMsg("","bot"); d.classList.add("typing");
+    var i=0;
+    timer=setInterval(function(){
+      i+=2;
+      d.textContent=text.slice(0,i);
+      scrollDown();
+      if(i>=text.length){
+        clearInterval(timer); timer=null;
+        d.textContent=text; d.classList.remove("typing");
+        typing=false; setDisabled(false); scrollDown();
+      }
+    },24);
+  }
+  faq.forEach(function(item){
+    var b=document.createElement("button");
+    b.type="button"; b.className="chat-q"; b.textContent=item.q;
+    b.addEventListener("click",function(){
+      if(typing) return;
+      addMsg(item.q,"me");
+      setTimeout(function(){ answer(item.a); },reduce?0:260);
+    });
+    qList.appendChild(b);
+  });
+  function openChat(){
+    panel.classList.add("open");
+    panel.setAttribute("aria-hidden","false");
+    mascot.setAttribute("aria-expanded","true");
+    if(!greeted){
+      greeted=true;
+      addMsg("안녕하세요, 정지민이에요! 궁금한 게 있으면 아래 질문을 눌러보세요.","bot");
+    }
+    if(closeBtn) closeBtn.focus();
+  }
+  function closeChat(){
+    panel.classList.remove("open");
+    panel.setAttribute("aria-hidden","true");
+    mascot.setAttribute("aria-expanded","false");
+    mascot.focus();
+  }
+  function toggleChat(){
+    if(panel.classList.contains("open")) closeChat(); else openChat();
+  }
+  mascot.addEventListener("click",toggleChat);
+  mascot.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggleChat(); }
+  });
+  if(closeBtn) closeBtn.addEventListener("click",closeChat);
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&panel.classList.contains("open")) closeChat();
   });
 })();
 </script>
