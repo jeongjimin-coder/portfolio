@@ -289,6 +289,55 @@ footer a:hover{color:var(--ink)}
   .js .timeline .dot{transform:none}
   html{scroll-behavior:auto}
 }
+
+/* --- night hero + shooting stars --- */
+.hero{position:relative;overflow:hidden;border-radius:26px;margin:28px 0 10px;padding:84px 56px 76px;color:#fff;
+ background:radial-gradient(900px 480px at 85% -10%,#274b73 0%,transparent 60%),radial-gradient(700px 420px at 0% 110%,#123524 0%,transparent 55%),linear-gradient(160deg,#0a1428 0%,#0d1f3c 55%,#0a2e22 100%)}
+#starCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero>*:not(canvas){position:relative;z-index:1}
+.hero .role{color:#7ee2a8}
+.hero .lede{color:rgba(255,255,255,.82)}
+.hero .btn{border-color:rgba(255,255,255,.55);color:#fff;background:rgba(255,255,255,.06);backdrop-filter:blur(4px)}
+.hero .btn.solid{background:#1db954;border-color:#1db954;color:#fff}
+.hero .btn:hover{background:#fff;border-color:#fff;color:#0d1f3c}
+.hero .scroll-hint{margin:44px 0 0;color:rgba(255,255,255,.65);font-size:.88rem;display:flex;align-items:center;gap:10px}
+.hero .scroll-hint::after{content:"";width:34px;height:1px;background:rgba(255,255,255,.4)}
+.js .hero .scroll-hint{animation:fadeUp .8s ease .8s both}
+@keyframes hintBob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+.hero .scroll-hint .arr{display:inline-block;animation:hintBob 1.8s ease-in-out infinite}
+
+/* --- scroll mascot --- */
+.mascot{position:fixed;right:26px;bottom:22px;z-index:40;width:104px;pointer-events:none;
+ opacity:0;transform:translateY(46px) scale(.6);transform-origin:50% 100%;
+ transition:opacity .7s cubic-bezier(.22,.61,.21,1),transform .7s cubic-bezier(.34,1.45,.64,1)}
+.mascot.show{opacity:1;transform:none}
+.mascot .bubble{position:absolute;right:86px;bottom:78px;width:max-content;max-width:190px;background:#fff;color:var(--ink);
+ border:1px solid var(--line);border-radius:14px 14px 4px 14px;padding:9px 13px;font-size:.86rem;font-weight:600;line-height:1.45;
+ box-shadow:0 10px 26px rgba(17,17,17,.12);opacity:0;transform:translateY(8px) scale(.92);transform-origin:100% 100%;
+ transition:opacity .45s ease .25s,transform .45s cubic-bezier(.34,1.45,.64,1) .25s}
+.mascot.show .bubble{opacity:1;transform:none}
+.mascot svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 10px 16px rgba(17,17,17,.18))}
+.mascot .part{opacity:0;transform:scale(.4);transform-box:fill-box;transform-origin:center;transition:opacity .5s ease,transform .55s cubic-bezier(.34,1.56,.64,1)}
+.mascot.show .part{opacity:1;transform:none}
+.mascot.show .p-legs{transition-delay:.05s}.mascot.show .p-body{transition-delay:.22s}
+.mascot.show .p-arm-l{transition-delay:.4s}.mascot.show .p-arm-r{transition-delay:.52s}
+.mascot.show .p-head{transition-delay:.68s}.mascot.show .p-star{transition-delay:.95s}
+@keyframes mascotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes waveArm{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-26deg)}}
+@keyframes starTwinkle{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.25) rotate(20deg)}}
+.mascot.show .bob{animation:mascotBob 2.6s ease-in-out 1.4s infinite}
+.mascot.show .p-arm-r{transform-origin:18% 12%}
+.mascot.show .wave{animation:waveArm 1.6s ease-in-out 1.6s infinite;transform-box:fill-box;transform-origin:15% 10%}
+.mascot.show .p-star{animation:starTwinkle 2.2s ease-in-out 1.8s infinite}
+@media (max-width:860px){
+ .hero{padding:60px 28px 56px;border-radius:20px}
+ .mascot{width:78px;right:14px;bottom:14px}
+ .mascot .bubble{right:64px;bottom:60px;max-width:150px;font-size:.8rem}
+}
+@media (prefers-reduced-motion:reduce){
+ .mascot{transition:none}.mascot .part{opacity:1;transform:none;transition:none}
+ .mascot .bubble{transition:none}
+}
 </style>
 </head>
 <body>
@@ -310,6 +359,7 @@ footer a:hover{color:var(--ink)}
 
 <main id="top" class="wrap">
   <div class="hero">
+    <canvas id="starCanvas" aria-hidden="true"></canvas>
     <p class="role">금융권 솔루션 개발자 · SE</p>
     <h1><span class="line-mask"><span class="line">문서를 전자문서 흐름으로</span></span><span class="line-mask"><span class="line">바꾸는 개발자입니다.</span></span></h1>
     <p class="lede">
@@ -320,6 +370,7 @@ footer a:hover{color:var(--ink)}
       <a class="btn solid" href="#career">경력 타임라인 보기</a>
       <a class="btn" href="https://github.com/jeongjimin-coder" target="_blank" rel="noopener">GitHub</a>
     </div>
+    <p class="scroll-hint">아래로 내려보세요 <span class="arr" aria-hidden="true">↓</span></p>
   </div>
 
   <section id="career">
@@ -569,6 +620,44 @@ footer a:hover{color:var(--ink)}
   <ul class="keys"><li>암복호화</li><li>Java</li><li>보안</li><li>모듈화</li></ul>
 </template>
 
+
+<div class="mascot" id="mascot" aria-hidden="true">
+  <div class="bubble" id="mascotBubble">안녕하세요, 정지민입니다!</div>
+  <svg viewBox="0 0 120 150" role="img">
+    <g class="bob">
+      <g class="part p-legs">
+        <rect x="44" y="112" width="12" height="26" rx="6" fill="#2b3a55"/>
+        <rect x="64" y="112" width="12" height="26" rx="6" fill="#2b3a55"/>
+        <ellipse cx="48" cy="140" rx="10" ry="5" fill="#111"/>
+        <ellipse cx="72" cy="140" rx="10" ry="5" fill="#111"/>
+      </g>
+      <g class="part p-arm-l">
+        <path d="M38 82 Q22 96 26 112" stroke="#0b5d3b" stroke-width="13" stroke-linecap="round" fill="none"/>
+        <circle cx="27" cy="114" r="7" fill="#ffd9bd"/>
+      </g>
+      <g class="part p-body">
+        <rect x="36" y="74" width="48" height="46" rx="16" fill="#0b5d3b"/>
+        <path d="M60 78 l3.2 6.5 7.1 1 -5.1 5 1.2 7.1 -6.4-3.4 -6.4 3.4 1.2-7.1 -5.1-5 7.1-1z" fill="#ffe066"/>
+      </g>
+      <g class="part p-arm-r"><g class="wave">
+        <path d="M82 82 Q100 72 104 54" stroke="#0b5d3b" stroke-width="13" stroke-linecap="round" fill="none"/>
+        <circle cx="105" cy="50" r="7.5" fill="#ffd9bd"/>
+      </g></g>
+      <g class="part p-head">
+        <circle cx="60" cy="46" r="27" fill="#ffd9bd"/>
+        <path d="M33 44 Q34 16 60 16 Q87 16 87 46 Q87 32 74 30 Q60 40 44 31 Q34 34 33 44Z" fill="#2b2118"/>
+        <circle cx="50" cy="48" r="3" fill="#111"/>
+        <circle cx="70" cy="48" r="3" fill="#111"/>
+        <path d="M53 58 Q60 64 67 58" stroke="#111" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <circle cx="42" cy="56" r="4.5" fill="#ffb3a0" opacity=".75"/>
+        <circle cx="78" cy="56" r="4.5" fill="#ffb3a0" opacity=".75"/>
+      </g>
+      <g class="part p-star">
+        <path d="M98 18 l2.4 5 5.5.8 -4 3.9.9 5.5 -4.8-2.6 -4.9 2.6.9-5.5 -4-3.9 5.5-.8z" fill="#ffe066"/>
+      </g>
+    </g>
+  </svg>
+</div>
 </main>
 </div>
 <script>
@@ -657,6 +746,95 @@ if(timeline){
   }, {threshold:0.15, rootMargin:"0px 0px -8% 0px"});
   timeline.querySelectorAll(":scope > li").forEach(function(li){ itemIO.observe(li); });
 }
+
+/* --- shooting stars --- */
+(function(){
+  var canvas=document.getElementById("starCanvas");
+  if(!canvas) return;
+  var ctx=canvas.getContext("2d");
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W=0,H=0,stars=[],meteors=[],raf=null,lastSpawn=0;
+  function resize(){
+    var r=canvas.parentElement.getBoundingClientRect();
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    W=r.width;H=r.height;
+    canvas.width=W*dpr;canvas.height=H*dpr;
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.min(190,Math.floor(W*H/6500));
+    stars=[];
+    for(var i=0;i<n;i++) stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.4,p:Math.random()*Math.PI*2,s:.008+Math.random()*.02});
+    if(reduce) draw(0);
+  }
+  function spawn(){
+    var x=W*(.25+Math.random()*.75),y=Math.random()*H*.35;
+    var sp=7+Math.random()*5;
+    meteors.push({x:x,y:y,vx:-sp,vy:sp*.55,life:1,len:110+Math.random()*90});
+  }
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<stars.length;i++){var st=stars[i];
+      var a=reduce?.85:(.45+.55*Math.abs(Math.sin(st.p+t*st.s*.06)));
+      ctx.globalAlpha=a;ctx.fillStyle="#fff";
+      ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,Math.PI*2);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    for(var j=meteors.length-1;j>=0;j--){var m=meteors[j];
+      var tx=m.x-m.vx/m.vy*0 - (m.vx/Math.hypot(m.vx,m.vy))*m.len;
+      var ty=m.y-(m.vy/Math.hypot(m.vx,m.vy))*m.len;
+      var g=ctx.createLinearGradient(m.x,m.y,tx,ty);
+      g.addColorStop(0,"rgba(255,255,255,"+(.95*m.life)+")");
+      g.addColorStop(.25,"rgba(170,220,255,"+(.55*m.life)+")");
+      g.addColorStop(1,"rgba(170,220,255,0)");
+      ctx.strokeStyle=g;ctx.lineWidth=2.4;ctx.lineCap="round";
+      ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(tx,ty);ctx.stroke();
+      ctx.fillStyle="rgba(255,255,255,"+m.life+")";
+      ctx.beginPath();ctx.arc(m.x,m.y,2.6,0,Math.PI*2);ctx.fill();
+      m.x+=m.vx;m.y+=m.vy;m.life-=.012;
+      if(m.life<=0||m.x<-160||m.y>H+80) meteors.splice(j,1);
+    }
+  }
+  function loop(t){
+    if(t-lastSpawn>900+Math.random()*900){spawn();if(Math.random()<.35)spawn();lastSpawn=t;}
+    draw(t);
+    raf=requestAnimationFrame(loop);
+  }
+  resize();
+  window.addEventListener("resize",resize);
+  if(!reduce){
+    spawn();spawn();
+    var heroIO=new IntersectionObserver(function(en){
+      if(en[0].isIntersecting){ if(!raf) raf=requestAnimationFrame(loop); }
+      else if(raf){ cancelAnimationFrame(raf); raf=null; }
+    },{threshold:.02});
+    heroIO.observe(canvas.parentElement);
+  }
+})();
+
+/* --- scroll mascot --- */
+(function(){
+  var mascot=document.getElementById("mascot");
+  var bubble=document.getElementById("mascotBubble");
+  if(!mascot) return;
+  var messages={career:"금융권 현장 경력이에요!",projects:"직접 만든 프로젝트예요. 눌러보세요!",skills:"주로 쓰는 기술이에요.",contact:"연락 기다릴게요!"};
+  var ticking=false;
+  function onScroll(){
+    var y=window.scrollY||0;
+    mascot.classList.toggle("show",y>window.innerHeight*.45);
+    ticking=false;
+  }
+  window.addEventListener("scroll",function(){
+    if(!ticking){ticking=true;requestAnimationFrame(onScroll);}
+  },{passive:true});
+  onScroll();
+  var secIO=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting&&messages[en.target.id]) bubble.textContent=messages[en.target.id];
+    });
+  },{rootMargin:"-35% 0px -55% 0px"});
+  ["career","projects","skills","contact"].forEach(function(id){
+    var el=document.getElementById(id); if(el) secIO.observe(el);
+  });
+})();
 </script>
 </body>
 </html>
