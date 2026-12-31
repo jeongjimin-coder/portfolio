@@ -11,7 +11,7 @@
 <style>
 :root{
   --bg:#fff; --ink:#111; --ink2:#4d4d4d; --ink3:#8a8a8a;
-  --line:#e4e4e4; --accent:#0b5d3b; --chip-bg:#eef5f1; --chip-line:#9db8ab;
+  --line:#e4e4e4; --accent:#0b5d3b; --chip-bg:#f7f7f7; --chip-line:#d9d9d9;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -51,15 +51,15 @@ section{padding:72px 0 8px;scroll-margin-top:24px}
 .sec-head p{margin:0 0 0 auto;color:var(--ink2);font-size:.93rem;max-width:24rem;text-align:right}
 
 /* keyword chips — 둥근 도형 안에 글씨 */
-.keys{margin:20px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.keys{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
 .keys li{
   display:inline-flex;align-items:center;
-  padding:6px 15px;
-  border:1.5px solid var(--chip-line);
+  padding:4px 12px;
+  border:1px solid var(--chip-line);
   border-radius:999px;
   background:var(--chip-bg);
-  color:#123c29;
-  font-size:.88rem;font-weight:650;line-height:1.45;
+  color:var(--ink2);
+  font-size:13px;font-weight:550;line-height:1.5;
 }
 
 /* representative projects */
@@ -74,32 +74,37 @@ section{padding:72px 0 8px;scroll-margin-top:24px}
 .project .more{display:inline-block;margin-top:30px;font-weight:650;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
 .project .more:hover{color:var(--accent)}
 
-/* career timeline */
-.timeline{list-style:none;margin:14px 0 0;padding:0;position:relative}
+/* career timeline — 중앙 세로줄, 좌우 번갈아 */
+.timeline{list-style:none;margin:10px 0 0;padding:10px 0;position:relative}
 .timeline::before{
-  content:"";position:absolute;left:7px;top:14px;bottom:14px;width:2px;background:var(--line);
+  content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;
+  background:var(--line);transform:translateX(-50%);
 }
-.timeline li{position:relative;padding:26px 0 30px 44px}
-.timeline li + li{border-top:1px solid #f0f0f0}
+.timeline > li{position:relative;width:50%;padding:28px 52px 34px 0;text-align:right}
+.timeline > li:nth-child(even){margin-left:50%;padding:28px 0 34px 52px;text-align:left}
 .timeline .dot{
-  position:absolute;left:0;top:36px;width:16px;height:16px;border-radius:50%;
-  background:#fff;border:3px solid var(--accent);
+  position:absolute;top:38px;width:15px;height:15px;border-radius:50%;
+  background:#fff;border:3px solid var(--accent);z-index:1;
 }
+.timeline > li:nth-child(odd) .dot{right:-8px}
+.timeline > li:nth-child(even) .dot{left:-7px}
 .timeline .period{color:var(--accent);font-weight:700;font-size:.92rem;letter-spacing:.01em;margin:0 0 4px}
 .timeline h3{font-size:1.28rem;letter-spacing:-.025em;margin:0;font-weight:720;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.timeline > li:nth-child(odd) h3{justify-content:flex-end}
 .timeline .role-badge{
-  display:inline-flex;align-items:center;padding:3px 12px;border-radius:999px;
-  background:var(--ink);color:#fff;font-size:.8rem;font-weight:700;line-height:1.5;
+  display:inline-flex;align-items:center;padding:2px 10px;border-radius:999px;
+  background:var(--ink);color:#fff;font-size:.78rem;font-weight:700;line-height:1.5;
 }
-.timeline .desc{color:var(--ink2);margin:10px 0 0;max-width:40rem}
-.timeline .keys{margin-top:16px}
+.timeline .desc{color:var(--ink2);margin:10px 0 0}
+.timeline .keys{margin-top:14px}
+.timeline > li:nth-child(odd) .keys{justify-content:flex-end}
 
 /* skills */
 .skills{margin:0}
 .skills .row{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:24px 0;border-bottom:1px solid var(--line);align-items:center}
 .skills dt{font-weight:700;letter-spacing:-.01em}
 .skills dd{margin:0}
-.skills .keys{margin:0}
+.skills .keys{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
 
 /* contact */
 .contact{padding:88px 0 80px}
@@ -124,7 +129,11 @@ footer a:hover{color:var(--ink)}
   nav a{font-size:.88rem}
   nav a:nth-child(3){display:none}
   .skills .row{grid-template-columns:1fr;gap:10px}
-  .timeline li{padding-left:36px}
+  .timeline::before{left:7px;transform:none}
+  .timeline > li,.timeline > li:nth-child(even){width:auto;margin-left:0;padding:24px 0 28px 36px;text-align:left}
+  .timeline > li:nth-child(odd) .dot,.timeline > li:nth-child(even) .dot{left:0;right:auto}
+  .timeline > li:nth-child(odd) h3{justify-content:flex-start}
+  .timeline > li:nth-child(odd) .keys{justify-content:flex-start}
 }
 </style>
 </head>
@@ -133,8 +142,8 @@ footer a:hover{color:var(--ink)}
   <div class="wrap header-in">
     <a class="brand" href="#top">정지민<span>Developer</span></a>
     <nav aria-label="주요 섹션">
-      <a href="#projects">대표 프로젝트</a>
       <a href="#career">경력</a>
+      <a href="#projects">대표 프로젝트</a>
       <a href="#skills">기술</a>
       <a href="#contact">연락처</a>
     </nav>
@@ -147,62 +156,17 @@ footer a:hover{color:var(--ink)}
     <h1>문서를 전자문서 흐름으로<br>바꾸는 개발자입니다.</h1>
     <p class="lede">
       은행·카드사의 문서·이미지 시스템을 개발해 왔습니다.
-      아래에서 제가 만든 프로젝트를 먼저 보여드리고, 경력은 타임라인으로 정리했습니다.
+      금융권 현장에서 쌓아온 경력을 타임라인으로 먼저 정리하고, 직접 만든 프로젝트를 이어서 보여드립니다.
     </p>
     <div class="hero-links">
-      <a class="btn solid" href="#projects">대표 프로젝트 보기</a>
+      <a class="btn solid" href="#career">경력 타임라인 보기</a>
       <a class="btn" href="https://github.com/jeongjimin-coder" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 
-  <section id="projects">
-    <div class="sec-head">
-      <span class="no">01</span>
-      <h2>대표 프로젝트</h2>
-      <p>제가 직접 설계하고 만든 결과물입니다.</p>
-    </div>
-
-    <article class="project">
-      <p class="kind">개인 프로젝트</p>
-      <h3>네이버 클론코딩</h3>
-      <p class="summary">
-        포털 사이트의 핵심 기능을 프론트엔드부터 백엔드, 데이터베이스까지
-        처음부터 끝까지 직접 구현한 웹 서비스입니다.
-        IntelliJ에서 백엔드만 실행하면 화면까지 한 번에 뜹니다.
-      </p>
-      <ul class="feats">
-        <li><b>회원 · 인증</b><span>가입·로그인 세션, 아이디 중복 체크, 비밀번호 암호화와 전화번호 인증 기반 재설정</span></li>
-        <li><b>메일</b><span>회원 간 메일 발송과 답장, 받은/보낸메일함, 검색, 안 읽은 메일 배지</span></li>
-        <li><b>홈 화면</b><span>뉴스스탠드와 실시간 날씨를 담은 네이버 스타일 메인 화면</span></li>
-      </ul>
-      <ul class="keys">
-        <li>Vue 3</li><li>TypeScript</li><li>Spring Boot</li><li>MyBatis</li><li>Oracle</li><li>H2</li>
-      </ul>
-      <a class="more" href="https://github.com/jeongjimin-coder/Naver-Clone-Coding" target="_blank" rel="noopener">GitHub에서 코드 보기</a>
-    </article>
-
-    <article class="project">
-      <p class="kind">솔루션 개발</p>
-      <h3>ECM · EDM 솔루션 개발</h3>
-      <p class="summary">
-        기업의 문서와 콘텐츠를 등록·분류·보관·검색하는 ECM 솔루션을 개발했고,
-        전자문서관리 영역인 EDM까지 다뤘습니다.
-        아래 금융권 프로젝트들의 바탕이 되는 제품 개발 경험입니다.
-      </p>
-      <ul class="feats">
-        <li><b>ECM</b><span>문서 등록과 인덱싱, 워크플로우, 보존 정책까지 포함한 콘텐츠 관리</span></li>
-        <li><b>EDM</b><span>전자문서 자체의 저장·조회·버전 관리를 담당하는 영역</span></li>
-        <li><b>금융권 적용</b><span>BPR, 이미지허브, 신분증 진위확인 등 은행·카드사 시스템에 적용</span></li>
-      </ul>
-      <ul class="keys">
-        <li>ECM</li><li>EDM</li><li>문서·이미지 관리</li><li>Java</li>
-      </ul>
-    </article>
-  </section>
-
   <section id="career">
     <div class="sec-head">
-      <span class="no">02</span>
+      <span class="no">01</span>
       <h2>경력 타임라인</h2>
       <p>금융권 고객사 프로젝트를 최신순으로 정리했습니다. 담당 역할은 모두 SE입니다.</p>
     </div>
@@ -264,6 +228,51 @@ footer a:hover{color:var(--ink)}
         <ul class="keys"><li>이미지 통합 관리</li><li>시스템 연계</li><li>조회 서비스</li></ul>
       </li>
     </ol>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head">
+      <span class="no">02</span>
+      <h2>대표 프로젝트</h2>
+      <p>제가 직접 설계하고 만든 결과물입니다.</p>
+    </div>
+
+    <article class="project">
+      <p class="kind">개인 프로젝트</p>
+      <h3>네이버 클론코딩</h3>
+      <p class="summary">
+        포털 사이트의 핵심 기능을 프론트엔드부터 백엔드, 데이터베이스까지
+        처음부터 끝까지 직접 구현한 웹 서비스입니다.
+        IntelliJ에서 백엔드만 실행하면 화면까지 한 번에 뜹니다.
+      </p>
+      <ul class="feats">
+        <li><b>회원 · 인증</b><span>가입·로그인 세션, 아이디 중복 체크, 비밀번호 암호화와 전화번호 인증 기반 재설정</span></li>
+        <li><b>메일</b><span>회원 간 메일 발송과 답장, 받은/보낸메일함, 검색, 안 읽은 메일 배지</span></li>
+        <li><b>홈 화면</b><span>뉴스스탠드와 실시간 날씨를 담은 네이버 스타일 메인 화면</span></li>
+      </ul>
+      <ul class="keys">
+        <li>Vue 3</li><li>TypeScript</li><li>Spring Boot</li><li>MyBatis</li><li>Oracle</li><li>H2</li>
+      </ul>
+      <a class="more" href="https://github.com/jeongjimin-coder/Naver-Clone-Coding" target="_blank" rel="noopener">GitHub에서 코드 보기</a>
+    </article>
+
+    <article class="project">
+      <p class="kind">솔루션 개발</p>
+      <h3>ECM · EDM 솔루션 개발</h3>
+      <p class="summary">
+        기업의 문서와 콘텐츠를 등록·분류·보관·검색하는 ECM 솔루션을 개발했고,
+        전자문서관리 영역인 EDM까지 다뤘습니다.
+        아래 금융권 프로젝트들의 바탕이 되는 제품 개발 경험입니다.
+      </p>
+      <ul class="feats">
+        <li><b>ECM</b><span>문서 등록과 인덱싱, 워크플로우, 보존 정책까지 포함한 콘텐츠 관리</span></li>
+        <li><b>EDM</b><span>전자문서 자체의 저장·조회·버전 관리를 담당하는 영역</span></li>
+        <li><b>금융권 적용</b><span>BPR, 이미지허브, 신분증 진위확인 등 은행·카드사 시스템에 적용</span></li>
+      </ul>
+      <ul class="keys">
+        <li>ECM</li><li>EDM</li><li>문서·이미지 관리</li><li>Java</li>
+      </ul>
+    </article>
   </section>
 
   <section id="skills">
