@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="금융권 문서·이미지 시스템 개발자 정지민의 포트폴리오. 네이버 클론코딩, ECM/EDM 솔루션 개발, BPR·이미지허브·신분증 진위확인 프로젝트.">
 <link rel="icon" href="data:,">
 <title>정지민 — 개발자 포트폴리오</title>
@@ -371,9 +371,52 @@ footer a:hover{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){
  .chat-panel{transition:none}.chat-msg.typing::after{animation:none}
 }
+
+/* --- full night sky background + scroll-linked stars --- */
+:root{--bg:#050914;--ink:#f4f7ff;--ink2:#c3cbdd;--ink3:#8d99b5;--line:rgba(180,200,255,.16);--accent:#35d07f;--chip-bg:rgba(255,255,255,.06);--chip-line:rgba(190,210,255,.22)}
+body{background:radial-gradient(1100px 620px at 85% -10%,#1d3a63 0%,transparent 60%),radial-gradient(900px 560px at 0% 30%,#0d2f24 0%,transparent 55%),linear-gradient(180deg,#050914 0%,#081226 45%,#04120d 100%);background-attachment:fixed;color:var(--ink)}
+#nightSky{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+.layout{position:relative;z-index:1}
+.sidebar{background:rgba(7,13,28,.72);backdrop-filter:blur(14px);border-right:1px solid var(--line)}
+.side-nav a:hover{background:rgba(255,255,255,.07)}
+.side-nav a.active{background:rgba(53,208,127,.16);color:#7ee2a8}
+.side-nav a.active .no{color:#7ee2a8}
+.hero{background:none;border-radius:0;margin:0;padding:84px 8px 72px}
+section{background:rgba(8,15,32,.62);border:1px solid var(--line);border-radius:24px;padding:52px 44px 44px;margin:28px 0;backdrop-filter:blur(10px);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.contact{background:rgba(8,15,32,.62)}
+.sec-head{border-bottom-color:rgba(255,255,255,.75)}
+.keys li:hover{background:rgba(53,208,127,.16);border-color:var(--accent);color:#7ee2a8}
+.proj-row{background:rgba(255,255,255,.045);border-color:var(--line)}
+.proj-row:hover{box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.proj-thumb{background:rgba(255,255,255,.06)}
+.timeline::before{background:linear-gradient(180deg,rgba(126,226,168,.15),rgba(126,226,168,.65),rgba(126,226,168,.15))}
+.timeline .dot{background:#0a1730}
+.timeline .role-badge{background:#e8fff2;color:#06351f}
+.feats li{border-top-color:rgba(255,255,255,.75)}
+.modal{background:#0b1529;color:var(--ink);border:1px solid var(--line)}
+.modal-close{background:rgba(255,255,255,.08);color:var(--ink)}
+.modal-close:hover{background:#fff;color:#0b1529}
+.modal-body h4{border-top-color:rgba(255,255,255,.75)}
+.flow li{background:rgba(255,255,255,.06)}
+.modal-hero{background:rgba(255,255,255,.06)}
+.chat-panel{background:#0b1529;border-color:var(--line);color:var(--ink)}
+.chat-msgs{background:rgba(255,255,255,.03)}
+.chat-msg.bot{background:rgba(255,255,255,.07);border-color:var(--line)}
+.chat-qs{background:#0b1529;border-top-color:var(--line)}
+.chat-qs p{color:var(--ink3)}
+.chat-q{background:rgba(53,208,127,.12);border-color:rgba(53,208,127,.4);color:#7ee2a8}
+.chat-q:hover{background:#0b5d3b;color:#fff}
+.mascot .bubble{background:#0e1a33;color:var(--ink);border-color:var(--line)}
+footer{border-top-color:var(--line)}
+@media (max-width:860px){
+ .sidebar{background:rgba(7,13,28,.85);border-bottom:1px solid var(--line)}
+ section{padding:40px 22px 34px;border-radius:18px}
+ .hero{padding:64px 4px 52px}
+}
 </style>
 </head>
 <body>
+<canvas id="nightSky" aria-hidden="true"></canvas>
 <div class="layout">
 <aside class="sidebar">
   <div class="avatar" aria-hidden="true">지민</div>
@@ -392,7 +435,6 @@ footer a:hover{color:var(--ink)}
 
 <main id="top" class="wrap">
   <div class="hero">
-    <canvas id="starCanvas" aria-hidden="true"></canvas>
     <p class="role">금융권 솔루션 개발자 · SE</p>
     <h1><span class="line-mask"><span class="line">문서를 전자문서 흐름으로</span></span><span class="line-mask"><span class="line">바꾸는 개발자입니다.</span></span></h1>
     <p class="lede">
@@ -817,66 +859,98 @@ if(timeline){
   timeline.querySelectorAll(":scope > li").forEach(function(li){ itemIO.observe(li); });
 }
 
-/* --- shooting stars --- */
+/* --- full-page night sky: twinkle, meteors, scroll-linked falling stars --- */
 (function(){
-  var canvas=document.getElementById("starCanvas");
+  var canvas=document.getElementById("nightSky");
   if(!canvas) return;
   var ctx=canvas.getContext("2d");
   var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var W=0,H=0,stars=[],meteors=[],raf=null,lastSpawn=0;
+  var W=0,H=0,stars=[],meteors=[],raf=null,lastSpawn=0,lastT=0;
+  var scrollVel=0,lastY=window.scrollY||0,boost=0;
   function resize(){
-    var r=canvas.parentElement.getBoundingClientRect();
-    var dpr=Math.min(window.devicePixelRatio||1,2);
-    W=r.width;H=r.height;
+    var dpr=Math.min(window.devicePixelRatio||1,1.75);
+    W=window.innerWidth;H=window.innerHeight;
     canvas.width=W*dpr;canvas.height=H*dpr;
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    var n=Math.min(190,Math.floor(W*H/6500));
+    var n=Math.min(260,Math.floor(W*H/5200));
     stars=[];
-    for(var i=0;i<n;i++) stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.4,p:Math.random()*Math.PI*2,s:.008+Math.random()*.02});
-    if(reduce) draw(0);
+    for(var i=0;i<n;i++) stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.35,p:Math.random()*Math.PI*2,s:.5+Math.random()*1.4,depth:.25+Math.random()*.75});
+    if(reduce) draw(0,0);
   }
-  function spawn(){
-    var x=W*(.25+Math.random()*.75),y=Math.random()*H*.35;
-    var sp=7+Math.random()*5;
-    meteors.push({x:x,y:y,vx:-sp,vy:sp*.55,life:1,len:110+Math.random()*90});
+  function spawn(big){
+    var sp=(big?11:7)+Math.random()*6;
+    meteors.push({x:W*(.2+Math.random()*.85),y:-30+Math.random()*H*.3,vx:-sp*.82,vy:sp*.58,life:1,len:(big?170:110)+Math.random()*110,w:big?3:2.2});
   }
-  function draw(t){
+  window.addEventListener("scroll",function(){
+    var y=window.scrollY||0,dy=y-lastY;lastY=y;
+    scrollVel+=dy;
+    if(Math.abs(dy)>55&&meteors.length<14) spawn(Math.abs(dy)>140);
+    boost=Math.min(1,boost+Math.abs(dy)/900);
+  },{passive:true});
+  window.addEventListener("wheel",function(e){
+    scrollVel+=e.deltaY*.55;
+    boost=Math.min(1,boost+Math.abs(e.deltaY)/700);
+    if(Math.abs(e.deltaY)>90&&meteors.length<14) spawn(false);
+  },{passive:true});
+  function draw(t,dt){
     ctx.clearRect(0,0,W,H);
+    var fall=scrollVel*.028; /* stars streak downward with scroll */
+    var streak=Math.min(46,Math.abs(scrollVel)*.16);
     for(var i=0;i<stars.length;i++){var st=stars[i];
-      var a=reduce?.85:(.45+.55*Math.abs(Math.sin(st.p+t*st.s*.06)));
+      if(!reduce){
+        st.y+=fall*st.depth+dt*.004*st.depth;
+        st.x-=fall*.32*st.depth;
+        if(st.y>H+4){st.y=-4;st.x=Math.random()*W;}
+        if(st.y<-4){st.y=H+4;st.x=Math.random()*W;}
+        if(st.x<-4)st.x=W+4; if(st.x>W+4)st.x=-4;
+      }
+      var a=reduce?.85:(.4+.6*Math.abs(Math.sin(st.p+t*.001*st.s)));
       ctx.globalAlpha=a;ctx.fillStyle="#fff";
-      ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,Math.PI*2);ctx.fill();
+      if(streak>3&&!reduce){
+        var dir=scrollVel>=0?1:-1;
+        var g=ctx.createLinearGradient(st.x,st.y,st.x-streak*.32*dir,st.y-streak*dir);
+        g.addColorStop(0,"rgba(255,255,255,"+a+")");
+        g.addColorStop(1,"rgba(170,220,255,0)");
+        ctx.strokeStyle=g;ctx.lineWidth=st.r;ctx.lineCap="round";
+        ctx.beginPath();ctx.moveTo(st.x,st.y);ctx.lineTo(st.x-streak*.32*dir,st.y-streak*dir);ctx.stroke();
+      }else{
+        ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,Math.PI*2);ctx.fill();
+      }
     }
     ctx.globalAlpha=1;
     for(var j=meteors.length-1;j>=0;j--){var m=meteors[j];
-      var tx=m.x-m.vx/m.vy*0 - (m.vx/Math.hypot(m.vx,m.vy))*m.len;
-      var ty=m.y-(m.vy/Math.hypot(m.vx,m.vy))*m.len;
-      var g=ctx.createLinearGradient(m.x,m.y,tx,ty);
-      g.addColorStop(0,"rgba(255,255,255,"+(.95*m.life)+")");
-      g.addColorStop(.25,"rgba(170,220,255,"+(.55*m.life)+")");
-      g.addColorStop(1,"rgba(170,220,255,0)");
-      ctx.strokeStyle=g;ctx.lineWidth=2.4;ctx.lineCap="round";
+      var mag=Math.hypot(m.vx,m.vy);
+      var tx=m.x-(m.vx/mag)*m.len,ty=m.y-(m.vy/mag)*m.len;
+      var g2=ctx.createLinearGradient(m.x,m.y,tx,ty);
+      g2.addColorStop(0,"rgba(255,255,255,"+(.95*m.life)+")");
+      g2.addColorStop(.25,"rgba(170,220,255,"+(.55*m.life)+")");
+      g2.addColorStop(1,"rgba(170,220,255,0)");
+      ctx.strokeStyle=g2;ctx.lineWidth=m.w;ctx.lineCap="round";
       ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(tx,ty);ctx.stroke();
       ctx.fillStyle="rgba(255,255,255,"+m.life+")";
       ctx.beginPath();ctx.arc(m.x,m.y,2.6,0,Math.PI*2);ctx.fill();
-      m.x+=m.vx;m.y+=m.vy;m.life-=.012;
-      if(m.life<=0||m.x<-160||m.y>H+80) meteors.splice(j,1);
+      var speed=1+boost*1.6;
+      m.x+=m.vx*speed;m.y+=m.vy*speed;m.life-=.009;
+      if(m.life<=0||m.x<-220||m.y>H+120) meteors.splice(j,1);
     }
   }
   function loop(t){
-    if(t-lastSpawn>900+Math.random()*900){spawn();if(Math.random()<.35)spawn();lastSpawn=t;}
-    draw(t);
+    var dt=lastT?Math.min(50,t-lastT):16;lastT=t;
+    var interval=1100-boost*750;
+    if(t-lastSpawn>interval){spawn(boost>.55);if(Math.random()<.3+boost*.5)spawn(false);lastSpawn=t;}
+    draw(t,dt);
+    scrollVel*=.90; if(Math.abs(scrollVel)<.05)scrollVel=0;
+    boost*=.985;
     raf=requestAnimationFrame(loop);
   }
+  function start(){ if(!raf&&!reduce){lastT=0;raf=requestAnimationFrame(loop);} }
+  function stop(){ if(raf){cancelAnimationFrame(raf);raf=null;} }
   resize();
   window.addEventListener("resize",resize);
   if(!reduce){
-    spawn();spawn();
-    var heroIO=new IntersectionObserver(function(en){
-      if(en[0].isIntersecting){ if(!raf) raf=requestAnimationFrame(loop); }
-      else if(raf){ cancelAnimationFrame(raf); raf=null; }
-    },{threshold:.02});
-    heroIO.observe(canvas.parentElement);
+    spawn(true);spawn(false);spawn(false);
+    document.addEventListener("visibilitychange",function(){document.hidden?stop():start();});
+    start();
   }
 })();
 
