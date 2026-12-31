@@ -62,17 +62,61 @@ section{padding:72px 0 8px;scroll-margin-top:24px}
   font-size:13px;font-weight:550;line-height:1.5;
 }
 
-/* representative projects */
-.project{padding:48px 0 52px;border-bottom:1px solid var(--line)}
-.project .kind{color:var(--accent);font-size:.88rem;font-weight:700;letter-spacing:.02em;margin:0 0 10px}
-.project h3{font-size:clamp(1.9rem,4vw,2.6rem);letter-spacing:-.035em;line-height:1.2;margin:0 0 16px;font-weight:780}
-.project .summary{color:var(--ink2);font-size:1.05rem;line-height:1.8;max-width:42rem;margin:0}
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:36px 0 0;padding:0;list-style:none}
+/* representative projects — 리스트 + 큰 팝업 */
+.proj-list{list-style:none;margin:0;padding:0}
+.proj-list li{border-bottom:1px solid var(--line)}
+.proj-row{
+  display:grid;grid-template-columns:52px 1fr auto;gap:8px 20px;align-items:center;
+  width:100%;text-align:left;background:none;border:0;cursor:pointer;
+  padding:30px 6px;font:inherit;color:inherit;
+}
+.proj-row:hover{background:#fafafa}
+.proj-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.proj-row .num{color:var(--ink3);font-weight:700;font-size:.92rem}
+.proj-row .kind{color:var(--accent);font-size:.84rem;font-weight:700;margin:0 0 3px}
+.proj-row h3{font-size:clamp(1.35rem,2.8vw,1.8rem);letter-spacing:-.03em;margin:0;font-weight:750}
+.proj-row .one{color:var(--ink2);margin:5px 0 0;font-size:.98rem}
+.proj-row .keys{margin-top:12px}
+.proj-row .arrow{font-size:1.5rem;color:var(--ink3);transition:transform .15s,color .15s}
+.proj-row:hover .arrow{color:var(--accent);transform:translateX(4px)}
+
+/* modal */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(17,17,17,.55);z-index:50;
+  display:none;align-items:center;justify-content:center;padding:18px;
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  background:#fff;width:min(1120px,96vw);height:min(93vh,980px);
+  overflow-y:auto;border-radius:18px;position:relative;
+  box-shadow:0 24px 70px rgba(0,0,0,.28);
+}
+.modal-close{
+  position:sticky;top:14px;float:right;margin:14px 14px 0 0;z-index:2;
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;font-size:1.25rem;line-height:1;cursor:pointer;color:var(--ink);
+}
+.modal-close:hover{background:var(--ink);color:#fff}
+.modal-body{padding:8px clamp(24px,5vw,64px) 56px}
+.modal-body .kind{color:var(--accent);font-size:.9rem;font-weight:700;margin:18px 0 10px}
+.modal-body h3{font-size:clamp(2rem,4.6vw,3rem);letter-spacing:-.035em;line-height:1.18;margin:0 0 18px;font-weight:780}
+.modal-body .summary{color:var(--ink2);font-size:1.06rem;line-height:1.85;max-width:44rem;margin:0}
+.modal-body h4{font-size:1.08rem;letter-spacing:-.02em;margin:42px 0 16px;padding-top:26px;border-top:2px solid var(--ink)}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.gallery figure{margin:0}
+.gallery img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}
+.gallery figcaption{color:var(--ink3);font-size:.87rem;margin-top:8px}
+.gallery figure.wide{grid-column:1/-1}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:0;padding:0;list-style:none}
 .feats li{border-top:2px solid var(--ink);padding-top:14px}
 .feats b{display:block;font-size:1rem;letter-spacing:-.01em;margin-bottom:5px}
 .feats span{color:var(--ink2);font-size:.93rem;line-height:1.65;display:block}
-.project .more{display:inline-block;margin-top:30px;font-weight:650;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
-.project .more:hover{color:var(--accent)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0;padding:0;list-style:none}
+.flow li{border:1px solid var(--chip-line);background:var(--chip-bg);border-radius:10px;padding:12px 18px;font-weight:650;font-size:.95rem}
+.flow li.arr{border:0;background:none;padding:0;color:var(--ink3);font-weight:400}
+.modal-body .more{display:inline-block;margin-top:34px;font-weight:650;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
+.modal-body .more:hover{color:var(--accent)}
+body.modal-open{overflow:hidden}
 
 /* career timeline — 중앙 세로줄, 좌우 번갈아 */
 .timeline{list-style:none;margin:10px 0 0;padding:10px 0;position:relative}
@@ -120,6 +164,8 @@ footer a:hover{color:var(--ink)}
   .sec-head{flex-wrap:wrap}
   .sec-head p{margin-left:0;text-align:left;max-width:none}
   .feats{grid-template-columns:1fr;gap:20px}
+  .gallery{grid-template-columns:1fr}
+  .proj-row{grid-template-columns:34px 1fr auto;padding:24px 2px}
   section{padding-top:56px}
 }
 @media (max-width:600px){
@@ -234,45 +280,47 @@ footer a:hover{color:var(--ink)}
     <div class="sec-head">
       <span class="no">02</span>
       <h2>대표 프로젝트</h2>
-      <p>제가 직접 설계하고 만든 결과물입니다.</p>
+      <p>제가 직접 설계하고 만든 결과물입니다. 항목을 누르면 실제 화면과 상세 설명이 열립니다.</p>
     </div>
 
-    <article class="project">
-      <p class="kind">개인 프로젝트</p>
-      <h3>네이버 클론코딩</h3>
-      <p class="summary">
-        포털 사이트의 핵심 기능을 프론트엔드부터 백엔드, 데이터베이스까지
-        처음부터 끝까지 직접 구현한 웹 서비스입니다.
-        IntelliJ에서 백엔드만 실행하면 화면까지 한 번에 뜹니다.
-      </p>
-      <ul class="feats">
-        <li><b>회원 · 인증</b><span>가입·로그인 세션, 아이디 중복 체크, 비밀번호 암호화와 전화번호 인증 기반 재설정</span></li>
-        <li><b>메일</b><span>회원 간 메일 발송과 답장, 받은/보낸메일함, 검색, 안 읽은 메일 배지</span></li>
-        <li><b>홈 화면</b><span>뉴스스탠드와 실시간 날씨를 담은 네이버 스타일 메인 화면</span></li>
-      </ul>
-      <ul class="keys">
-        <li>Vue 3</li><li>TypeScript</li><li>Spring Boot</li><li>MyBatis</li><li>Oracle</li><li>H2</li>
-      </ul>
-      <a class="more" href="https://github.com/jeongjimin-coder/Naver-Clone-Coding" target="_blank" rel="noopener">GitHub에서 코드 보기</a>
-    </article>
-
-    <article class="project">
-      <p class="kind">솔루션 개발</p>
-      <h3>ECM · EDM 솔루션 개발</h3>
-      <p class="summary">
-        기업의 문서와 콘텐츠를 등록·분류·보관·검색하는 ECM 솔루션을 개발했고,
-        전자문서관리 영역인 EDM까지 다뤘습니다.
-        아래 금융권 프로젝트들의 바탕이 되는 제품 개발 경험입니다.
-      </p>
-      <ul class="feats">
-        <li><b>ECM</b><span>문서 등록과 인덱싱, 워크플로우, 보존 정책까지 포함한 콘텐츠 관리</span></li>
-        <li><b>EDM</b><span>전자문서 자체의 저장·조회·버전 관리를 담당하는 영역</span></li>
-        <li><b>금융권 적용</b><span>BPR, 이미지허브, 신분증 진위확인 등 은행·카드사 시스템에 적용</span></li>
-      </ul>
-      <ul class="keys">
-        <li>ECM</li><li>EDM</li><li>문서·이미지 관리</li><li>Java</li>
-      </ul>
-    </article>
+    <ul class="proj-list">
+      <li>
+        <button class="proj-row" type="button" data-open="proj-naver" aria-haspopup="dialog">
+          <span class="num">01</span>
+          <span>
+            <span class="kind">개인 프로젝트</span>
+            <h3>네이버 클론코딩</h3>
+            <span class="one">포털 핵심 기능을 프론트엔드부터 백엔드, DB까지 직접 구현한 웹 서비스</span>
+            <ul class="keys"><li>Vue 3</li><li>TypeScript</li><li>Spring Boot</li><li>MyBatis</li><li>Oracle</li><li>H2</li></ul>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+      </li>
+      <li>
+        <button class="proj-row" type="button" data-open="proj-ecm" aria-haspopup="dialog">
+          <span class="num">02</span>
+          <span>
+            <span class="kind">솔루션 개발</span>
+            <h3>ECM · EDM 솔루션 개발</h3>
+            <span class="one">문서·콘텐츠를 등록·분류·보관·검색하는 ECM 솔루션과 전자문서관리 EDM 개발</span>
+            <ul class="keys"><li>ECM</li><li>EDM</li><li>문서·이미지 관리</li><li>Java</li></ul>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+      </li>
+      <li>
+        <button class="proj-row" type="button" data-open="proj-crypto" aria-haspopup="dialog">
+          <span class="num">03</span>
+          <span>
+            <span class="kind">솔루션 개발</span>
+            <h3>암복호화 모듈 개발</h3>
+            <span class="one">솔루션에서 사용하는 데이터 암복호화 기능을 모듈로 분리해 개발</span>
+            <ul class="keys"><li>암복호화</li><li>Java</li><li>보안</li><li>모듈화</li></ul>
+          </span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </button>
+      </li>
+    </ul>
   </section>
 
   <section id="skills">
@@ -303,9 +351,120 @@ footer a:hover{color:var(--ink)}
     <span>© <span id="year">2026</span> 정지민</span>
     <a href="https://github.com/jeongjimin-coder" target="_blank" rel="noopener">GitHub</a>
   </footer>
+
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" type="button" aria-label="닫기">×</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<template id="proj-naver">
+  <p class="kind">개인 프로젝트</p>
+  <h3 id="modalTitle">네이버 클론코딩</h3>
+  <p class="summary">
+    포털 사이트의 핵심 기능을 프론트엔드부터 백엔드, 데이터베이스까지
+    처음부터 끝까지 직접 구현한 웹 서비스입니다.
+    IntelliJ에서 백엔드만 실행하면 화면까지 한 번에 뜹니다.
+  </p>
+  <h4>실제 화면</h4>
+  <div class="gallery">
+    <figure class="wide"><img src="images/home.png" alt="네이버 클론 홈 화면"><figcaption>홈 — 뉴스스탠드와 실시간 날씨를 담은 메인 화면</figcaption></figure>
+    <figure><img src="images/home-logged-in.png" alt="로그인 후 홈 화면"><figcaption>로그인 후 홈 — 세션 기반 로그인 상태 표시</figcaption></figure>
+    <figure><img src="images/mail.png" alt="메일함 화면"><figcaption>메일함 — 받은/보낸메일함, 검색, 안 읽은 메일 배지</figcaption></figure>
+    <figure><img src="images/join-mobile.png" alt="모바일 회원가입 화면"><figcaption>회원가입 — 모바일 화면</figcaption></figure>
+  </div>
+  <h4>구현 기능</h4>
+  <ul class="feats">
+    <li><b>회원 · 인증</b><span>가입·로그인 세션, 아이디 중복 체크, 비밀번호 암호화와 전화번호 인증 기반 재설정</span></li>
+    <li><b>메일</b><span>회원 간 메일 발송과 답장, 받은/보낸메일함, 검색, 안 읽은 메일 배지</span></li>
+    <li><b>홈 화면</b><span>뉴스스탠드와 실시간 날씨를 담은 네이버 스타일 메인 화면</span></li>
+  </ul>
+  <h4>기술</h4>
+  <ul class="keys"><li>Vue 3</li><li>TypeScript</li><li>Spring Boot</li><li>MyBatis</li><li>Oracle</li><li>H2</li></ul>
+  <a class="more" href="https://github.com/jeongjimin-coder/Naver-Clone-Coding" target="_blank" rel="noopener">GitHub에서 코드 보기</a>
+</template>
+
+<template id="proj-ecm">
+  <p class="kind">솔루션 개발</p>
+  <h3 id="modalTitle">ECM · EDM 솔루션 개발</h3>
+  <p class="summary">
+    기업의 문서와 콘텐츠를 등록·분류·보관·검색하는 ECM 솔루션을 개발했고,
+    전자문서관리 영역인 EDM까지 다뤘습니다.
+    경력 타임라인의 금융권 프로젝트들의 바탕이 되는 제품 개발 경험입니다.
+  </p>
+  <h4>문서 흐름</h4>
+  <ul class="flow">
+    <li>문서 등록</li><li class="arr">→</li><li>분류 · 인덱싱</li><li class="arr">→</li>
+    <li>보관 · 보존 정책</li><li class="arr">→</li><li>검색 · 조회</li>
+  </ul>
+  <h4>담당 영역</h4>
+  <ul class="feats">
+    <li><b>ECM</b><span>문서 등록과 인덱싱, 워크플로우, 보존 정책까지 포함한 콘텐츠 관리</span></li>
+    <li><b>EDM</b><span>전자문서 자체의 저장·조회·버전 관리를 담당하는 영역</span></li>
+    <li><b>금융권 적용</b><span>BPR, 이미지허브, 신분증 진위확인 등 은행·카드사 시스템에 적용</span></li>
+  </ul>
+  <h4>기술</h4>
+  <ul class="keys"><li>ECM</li><li>EDM</li><li>문서·이미지 관리</li><li>Java</li></ul>
+</template>
+
+<template id="proj-crypto">
+  <p class="kind">솔루션 개발</p>
+  <h3 id="modalTitle">암복호화 모듈 개발</h3>
+  <p class="summary">
+    솔루션에서 사용하는 데이터 암복호화 기능을 공통 모듈로 분리해 개발했습니다.
+    각 기능이 암호화 방식을 직접 다루지 않고 모듈을 호출해 쓰도록 만들어,
+    적용 방식이 바뀌어도 호출하는 쪽 코드는 그대로 유지할 수 있게 했습니다.
+  </p>
+  <h4>동작 방식</h4>
+  <ul class="flow">
+    <li>원본 데이터</li><li class="arr">→</li><li>암호화 모듈</li><li class="arr">→</li>
+    <li>암호화된 데이터 저장 · 전송</li><li class="arr">→</li><li>복호화 모듈</li><li class="arr">→</li><li>원본 데이터</li>
+  </ul>
+  <h4>설계 포인트</h4>
+  <ul class="feats">
+    <li><b>모듈 분리</b><span>암복호화 로직을 한곳에 모아, 기능마다 따로 구현하지 않도록 공통화</span></li>
+    <li><b>호출 단순화</b><span>호출하는 쪽은 데이터만 넘기면 되도록 인터페이스를 단순하게 유지</span></li>
+    <li><b>금융권 보안 요건</b><span>민감한 문서·개인정보를 다루는 환경에서 요구되는 보안 기준을 고려</span></li>
+  </ul>
+  <h4>기술</h4>
+  <ul class="keys"><li>암복호화</li><li>Java</li><li>보안</li><li>모듈화</li></ul>
+</template>
+
 </main>
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
+
+var backdrop = document.getElementById("modalBackdrop");
+var modalBody = document.getElementById("modalBody");
+var closeBtn = document.getElementById("modalClose");
+var lastFocus = null;
+
+function openModal(id, trigger){
+  var tpl = document.getElementById(id);
+  if(!tpl) return;
+  modalBody.innerHTML = "";
+  modalBody.appendChild(tpl.content.cloneNode(true));
+  backdrop.classList.add("open");
+  document.body.classList.add("modal-open");
+  backdrop.querySelector(".modal").scrollTop = 0;
+  lastFocus = trigger || document.activeElement;
+  closeBtn.focus();
+}
+function closeModal(){
+  backdrop.classList.remove("open");
+  document.body.classList.remove("modal-open");
+  modalBody.innerHTML = "";
+  if(lastFocus) lastFocus.focus();
+}
+document.querySelectorAll("[data-open]").forEach(function(btn){
+  btn.addEventListener("click", function(){ openModal(btn.getAttribute("data-open"), btn); });
+});
+closeBtn.addEventListener("click", closeModal);
+backdrop.addEventListener("click", function(e){ if(e.target === backdrop) closeModal(); });
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && backdrop.classList.contains("open")) closeModal();
+});
 </script>
 </body>
 </html>
