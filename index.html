@@ -7,6 +7,7 @@
 <meta name="description" content="금융권 문서·이미지 시스템 개발자 정지민의 포트폴리오. 네이버 클론코딩, ECM/EDM 솔루션 개발, BPR·이미지허브·신분증 진위확인 프로젝트.">
 <link rel="icon" href="data:,">
 <title>정지민 — 개발자 포트폴리오</title>
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
@@ -30,7 +31,7 @@ a{color:inherit}
   position:sticky;top:0;height:100vh;height:100dvh;
   display:flex;flex-direction:column;
   padding:40px 32px 32px;
-  background:#f7faf7;border-right:1px solid var(--line);
+  background:#fafafa;border-right:1px solid var(--line);
 }
 .avatar{
   width:72px;height:72px;border-radius:20px;
@@ -58,7 +59,7 @@ a{color:inherit}
 .side-nav a.active .no{color:var(--accent)}
 .side-cta{
   margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;
-  min-height:50px;padding:13px 20px;border-radius:14px;
+  min-height:50px;padding:13px 20px;border-radius:10px;
   background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:.98rem;
   transition:background .18s ease,transform .18s ease;
 }
@@ -72,7 +73,7 @@ main.wrap{max-width:1080px;width:100%;margin:0 auto;padding:0 48px}
 h1{font-size:clamp(2.4rem,5.6vw,3.9rem);line-height:1.15;letter-spacing:-.035em;font-weight:750;margin:0 0 24px}
 .hero .lede{color:var(--ink2);font-size:1.05rem;line-height:1.8;max-width:38rem;margin:0 0 34px}
 .hero-links{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:11px 22px;border:1px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:11px 22px;border:1px solid var(--ink);border-radius:10px;text-decoration:none;font-weight:600;font-size:.95rem}
 .btn.solid{background:var(--ink);color:#fff}
 .btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
 
@@ -100,7 +101,7 @@ section{padding:72px 0 8px;scroll-margin-top:24px}
   background:#e9f4ee;
   border-color:var(--accent);
   color:var(--accent);
-  box-shadow:0 4px 10px rgba(11,93,59,.12);
+  box-shadow:none;
 }
 
 /* representative projects — 클릭 유도 카드 + 큰 팝업 */
@@ -108,15 +109,15 @@ section{padding:72px 0 8px;scroll-margin-top:24px}
 .proj-row{
   display:grid;grid-template-columns:280px 1fr auto;gap:10px 32px;align-items:center;
   width:100%;text-align:left;background:#fff;cursor:pointer;
-  border:1.5px solid #dfe5df;border-radius:20px;
+  border:1px solid var(--line);border-radius:16px;
   padding:22px 26px;font:inherit;color:inherit;
-  box-shadow:0 2px 10px rgba(17,17,17,.05);
+  box-shadow:none;
   transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
 }
 .proj-row:hover{
   transform:translateY(-5px);
   border-color:var(--accent);
-  box-shadow:0 18px 38px rgba(11,93,59,.16);
+  box-shadow:0 10px 24px rgba(17,17,17,.08);
 }
 .proj-row:active{transform:translateY(-2px)}
 .proj-row:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -124,7 +125,7 @@ section{padding:72px 0 8px;scroll-margin-top:24px}
 .proj-row h3{font-size:clamp(1.35rem,2.8vw,1.8rem);letter-spacing:-.03em;margin:0;font-weight:750}
 .proj-row .one{display:block;color:var(--ink2);margin:5px 0 0;font-size:.98rem;line-height:1.65}
 .proj-row .keys{margin-top:14px}
-.proj-thumb{display:block;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#f4f6f4}
+.proj-thumb{display:block;aspect-ratio:16/10;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#f4f4f4}
 .proj-thumb img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .3s ease}
 .proj-row:hover .proj-thumb img{transform:scale(1.06)}
 .modal-hero{margin:26px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#f4f6f4}
@@ -132,7 +133,7 @@ section{padding:72px 0 8px;scroll-margin-top:24px}
 .proj-cta{
   display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
   font-weight:700;font-size:.95rem;color:#fff;background:var(--accent);
-  border-radius:999px;padding:11px 18px;
+  border-radius:10px;padding:11px 18px;
   transition:background .2s ease,gap .2s ease,transform .2s ease;
 }
 .proj-row:hover .proj-cta{background:#084a2f;gap:13px}
@@ -147,7 +148,7 @@ section{padding:72px 0 8px;scroll-margin-top:24px}
 .modal{
   background:#fff;width:min(1120px,96vw);height:min(93vh,980px);
   overflow-y:auto;border-radius:18px;position:relative;
-  box-shadow:0 24px 70px rgba(0,0,0,.28);
+  box-shadow:0 16px 44px rgba(0,0,0,.18);
 }
 .modal-close{
   position:sticky;top:14px;float:right;margin:14px 14px 0 0;z-index:2;
@@ -245,6 +246,49 @@ footer a:hover{color:var(--ink)}
   .timeline > li:nth-child(odd) h3{justify-content:flex-start}
   .timeline > li:nth-child(odd) .keys{justify-content:flex-start}
 }
+
+/* --- motion --- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes lineUp{from{transform:translateY(110%)}to{transform:none}}
+.line-mask{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.js .hero h1 .line{display:block;animation:lineUp .9s cubic-bezier(.22,.61,.21,1) both}
+.js .hero h1 .line-mask:nth-child(2) .line{animation-delay:.14s}
+.js .hero .role{animation:fadeUp .7s ease both}
+.js .hero .lede{animation:fadeUp .8s ease .35s both}
+.js .hero-links{animation:fadeUp .8s ease .5s both}
+.js .sidebar > *{animation:fadeUp .7s ease both}
+.js .sidebar > *:nth-child(2){animation-delay:.08s}
+.js .sidebar > *:nth-child(3){animation-delay:.16s}
+.js .sidebar > *:nth-child(4){animation-delay:.24s}
+.js .sidebar > *:nth-child(5){animation-delay:.32s}
+.js .sidebar > *:nth-child(6){animation-delay:.45s}
+
+/* scroll reveal */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .75s ease,transform .75s cubic-bezier(.22,.61,.21,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* timeline draw + slide-in */
+.js .timeline::before{transform:translateX(-50%) scaleY(0);transform-origin:top;transition:transform 1.6s cubic-bezier(.22,.61,.21,1)}
+.js .timeline.in-view::before{transform:translateX(-50%) scaleY(1)}
+.js .timeline > li{opacity:0;transition:opacity .8s ease,transform .8s cubic-bezier(.22,.61,.21,1)}
+.js .timeline > li:nth-child(odd){transform:translateX(-36px)}
+.js .timeline > li:nth-child(even){transform:translateX(36px)}
+.js .timeline > li.in{opacity:1;transform:none}
+.js .timeline .dot{transform:scale(0);transition:transform .45s cubic-bezier(.34,1.4,.64,1) .15s}
+.js .timeline > li.in .dot{transform:scale(1)}
+@media (max-width:600px){
+  .js .timeline::before{transform:scaleY(0)}
+  .js .timeline.in-view::before{transform:scaleY(1)}
+  .js .timeline > li:nth-child(odd),.js .timeline > li:nth-child(even){transform:translateX(24px)}
+  .js .timeline > li.in{transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal,.js .timeline > li{opacity:1;transform:none}
+  .js .timeline::before{transform:translateX(-50%)}
+  .js .timeline .dot{transform:none}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
@@ -267,7 +311,7 @@ footer a:hover{color:var(--ink)}
 <main id="top" class="wrap">
   <div class="hero">
     <p class="role">금융권 솔루션 개발자 · SE</p>
-    <h1>문서를 전자문서 흐름으로<br>바꾸는 개발자입니다.</h1>
+    <h1><span class="line-mask"><span class="line">문서를 전자문서 흐름으로</span></span><span class="line-mask"><span class="line">바꾸는 개발자입니다.</span></span></h1>
     <p class="lede">
       은행·카드사의 문서·이미지 시스템을 개발해 왔습니다.
       금융권 현장에서 쌓아온 경력을 타임라인으로 먼저 정리하고, 직접 만든 프로젝트를 이어서 보여드립니다.
@@ -575,6 +619,44 @@ var spy = new IntersectionObserver(function(entries){
   var el = document.getElementById(id);
   if(el) spy.observe(el);
 });
+
+/* reveal on scroll */
+var revealEls = document.querySelectorAll(".sec-head, .proj-row, .skills .row, .contact .role, .contact h2, .contact p, .contact .hero-links, footer");
+var projIndex = 0;
+revealEls.forEach(function(el){
+  el.classList.add("reveal");
+  if(el.classList.contains("proj-row")){ el.style.transitionDelay = (projIndex++ * 0.12) + "s"; }
+});
+var revealIO = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){
+      en.target.classList.add("in");
+      revealIO.unobserve(en.target);
+      setTimeout(function(){
+        en.target.classList.remove("reveal","in");
+        en.target.style.transitionDelay = "";
+      }, 1100);
+    }
+  });
+}, {threshold:0.12, rootMargin:"0px 0px -6% 0px"});
+revealEls.forEach(function(el){ revealIO.observe(el); });
+
+/* timeline */
+var timeline = document.querySelector(".timeline");
+if(timeline){
+  var tlIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ timeline.classList.add("in-view"); tlIO.disconnect(); }
+    });
+  }, {threshold:0.05});
+  tlIO.observe(timeline);
+  var itemIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add("in"); itemIO.unobserve(en.target); }
+    });
+  }, {threshold:0.15, rootMargin:"0px 0px -8% 0px"});
+  timeline.querySelectorAll(":scope > li").forEach(function(li){ itemIO.observe(li); });
+}
 </script>
 </body>
 </html>
