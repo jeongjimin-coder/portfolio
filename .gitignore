@@ -1,0 +1,18 @@
+# 비밀번호·설정 파일
+**/application.properties
+.env
+*.env
+*secret*
+*credentials*
+*.pem
+*.key
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Node
+node_modules/
+dist/
