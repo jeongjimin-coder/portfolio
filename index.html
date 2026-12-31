@@ -24,14 +24,46 @@ body{
 a{color:inherit}
 .wrap{max-width:1020px;margin:0 auto;padding:0 28px}
 
-/* header */
-header{border-bottom:1px solid var(--line)}
-.header-in{height:64px;display:flex;align-items:center;gap:32px}
-.brand{font-weight:700;font-size:1.02rem;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
-.brand span{color:var(--ink3);font-weight:500;margin-left:10px;font-size:.86rem}
-nav{display:flex;gap:26px}
-nav a{text-decoration:none;color:var(--ink2);font-size:.93rem;font-weight:500}
-nav a:hover{color:var(--ink)}
+/* layout — 왼쪽 고정 사이드바 + 오른쪽 콘텐츠 */
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}
+.sidebar{
+  position:sticky;top:0;height:100vh;height:100dvh;
+  display:flex;flex-direction:column;
+  padding:40px 32px 32px;
+  background:#f7faf7;border-right:1px solid var(--line);
+}
+.avatar{
+  width:72px;height:72px;border-radius:20px;
+  background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.35rem;font-weight:750;letter-spacing:-.02em;
+  margin-bottom:22px;
+}
+.side-name{font-size:1.55rem;font-weight:750;letter-spacing:-.03em;margin:0}
+.side-role{color:var(--ink2);font-size:.95rem;margin:4px 0 18px}
+.side-github{color:var(--ink2);font-size:.9rem;margin:0 0 36px;display:flex;align-items:center;gap:8px}
+.side-github::before{content:"";width:8px;height:8px;border-radius:50%;background:#1db954;flex:none}
+.side-github a{text-decoration:none;font-weight:600;color:var(--ink)}
+.side-github a:hover{color:var(--accent)}
+.side-nav{display:flex;flex-direction:column;gap:4px}
+.side-nav a{
+  display:flex;align-items:center;gap:14px;
+  padding:12px 14px;border-radius:12px;
+  text-decoration:none;color:var(--ink2);font-weight:600;font-size:.98rem;
+  transition:background .18s ease,color .18s ease;
+}
+.side-nav a .no{color:var(--ink3);font-size:.82rem;font-weight:700}
+.side-nav a:hover{background:#eef4ef;color:var(--ink)}
+.side-nav a.active{background:#e2efe5;color:var(--accent)}
+.side-nav a.active .no{color:var(--accent)}
+.side-cta{
+  margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:50px;padding:13px 20px;border-radius:14px;
+  background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:.98rem;
+  transition:background .18s ease,transform .18s ease;
+}
+.side-cta:hover{background:#084a2f;transform:translateY(-2px)}
+main.wrap{max-width:1080px;width:100%;margin:0 auto;padding:0 48px}
 
 
 /* hero */
@@ -186,6 +218,15 @@ footer a{color:var(--ink2);font-weight:600;text-decoration:none}
 footer a:hover{color:var(--ink)}
 
 @media (max-width:860px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static;height:auto;padding:28px 20px 20px;border-right:0;border-bottom:1px solid var(--line)}
+  .avatar{width:56px;height:56px;border-radius:16px;font-size:1.1rem;margin-bottom:14px}
+  .side-github{margin-bottom:20px}
+  .side-nav{flex-direction:row;flex-wrap:wrap}
+  .side-nav a{padding:9px 12px}
+  .side-cta{margin-top:20px}
+  main.wrap{padding:0 20px}
+
   .hero{padding:60px 0 52px}
   .sec-head{flex-wrap:wrap}
   .sec-head p{margin-left:0;text-align:left;max-width:none}
@@ -197,11 +238,6 @@ footer a:hover{color:var(--ink)}
   section{padding-top:56px}
 }
 @media (max-width:600px){
-  .wrap{padding:0 20px}
-  .brand span{display:none}
-  nav{gap:16px}
-  nav a{font-size:.88rem}
-  nav a:nth-child(3){display:none}
   .skills .row{grid-template-columns:1fr;gap:10px}
   .timeline::before{left:7px;transform:none}
   .timeline > li,.timeline > li:nth-child(even){width:auto;margin-left:0;padding:24px 0 28px 36px;text-align:left}
@@ -212,17 +248,20 @@ footer a:hover{color:var(--ink)}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap header-in">
-    <a class="brand" href="#top">정지민<span>Developer</span></a>
-    <nav aria-label="주요 섹션">
-      <a href="#career">경력</a>
-      <a href="#projects">대표 프로젝트</a>
-      <a href="#skills">기술</a>
-      <a href="#contact">연락처</a>
-    </nav>
-  </div>
-</header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="avatar" aria-hidden="true">지민</div>
+  <p class="side-name">정지민</p>
+  <p class="side-role">웹 개발자 포트폴리오</p>
+  <p class="side-github">GitHub <a href="https://github.com/jeongjimin-coder" target="_blank" rel="noopener">jeongjimin-coder</a></p>
+  <nav class="side-nav" aria-label="주요 섹션">
+    <a href="#career"><span class="no">01</span>경력</a>
+    <a href="#projects"><span class="no">02</span>대표 프로젝트</a>
+    <a href="#skills"><span class="no">03</span>기술 스택</a>
+    <a href="#contact"><span class="no">04</span>연락처</a>
+  </nav>
+  <a class="side-cta" href="https://github.com/jeongjimin-coder" target="_blank" rel="noopener">GitHub 프로필 보기</a>
+</aside>
 
 
 <main id="top" class="wrap">
@@ -476,6 +515,7 @@ footer a:hover{color:var(--ink)}
 </template>
 
 </main>
+</div>
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -508,6 +548,21 @@ closeBtn.addEventListener("click", closeModal);
 backdrop.addEventListener("click", function(e){ if(e.target === backdrop) closeModal(); });
 document.addEventListener("keydown", function(e){
   if(e.key === "Escape" && backdrop.classList.contains("open")) closeModal();
+});
+
+var navLinks = document.querySelectorAll(".side-nav a");
+var spy = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){
+      navLinks.forEach(function(a){
+        a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id);
+      });
+    }
+  });
+}, {rootMargin:"-40% 0px -55% 0px"});
+["career","projects","skills","contact"].forEach(function(id){
+  var el = document.getElementById(id);
+  if(el) spy.observe(el);
 });
 </script>
 </body>
