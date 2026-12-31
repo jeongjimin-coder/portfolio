@@ -321,7 +321,7 @@ footer a:hover{color:var(--ink)}
 .mascot.show .part{opacity:1;transform:none}
 .mascot.show .p-legs{transition-delay:.05s}.mascot.show .p-body{transition-delay:.22s}
 .mascot.show .p-arm-l{transition-delay:.4s}.mascot.show .p-arm-r{transition-delay:.52s}
-.mascot.show .p-head{transition-delay:.68s}.mascot.show .p-star{transition-delay:.95s}
+.mascot.show .p-hair{transition-delay:.6s}.mascot.show .p-head{transition-delay:.68s}.mascot.show .p-star{transition-delay:.95s}
 @keyframes mascotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes waveArm{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-26deg)}}
 @keyframes starTwinkle{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.25) rotate(20deg)}}
@@ -626,18 +626,22 @@ footer a:hover{color:var(--ink)}
   <svg viewBox="0 0 120 150" role="img">
     <g class="bob">
       <g class="part p-legs">
-        <rect x="44" y="112" width="12" height="26" rx="6" fill="#2b3a55"/>
-        <rect x="64" y="112" width="12" height="26" rx="6" fill="#2b3a55"/>
-        <ellipse cx="48" cy="140" rx="10" ry="5" fill="#111"/>
-        <ellipse cx="72" cy="140" rx="10" ry="5" fill="#111"/>
+        <rect x="46" y="112" width="10" height="26" rx="5" fill="#ffd9bd"/>
+        <rect x="64" y="112" width="10" height="26" rx="5" fill="#ffd9bd"/>
+        <ellipse cx="49" cy="140" rx="10" ry="5" fill="#111"/>
+        <ellipse cx="71" cy="140" rx="10" ry="5" fill="#111"/>
+      </g>
+      <g class="part p-hair">
+        <path d="M60 9 C37 9 28 27 29 50 L31 106 Q36 97 39 108 Q43 98 47 107 Q51 99 55 108 Q60 99 65 108 Q69 99 73 107 Q77 98 81 108 Q84 97 89 106 L91 50 C92 27 83 9 60 9Z" fill="#33241a"/>
       </g>
       <g class="part p-arm-l">
         <path d="M38 82 Q22 96 26 112" stroke="#0b5d3b" stroke-width="13" stroke-linecap="round" fill="none"/>
         <circle cx="27" cy="114" r="7" fill="#ffd9bd"/>
       </g>
       <g class="part p-body">
-        <rect x="36" y="74" width="48" height="46" rx="16" fill="#0b5d3b"/>
-        <path d="M60 78 l3.2 6.5 7.1 1 -5.1 5 1.2 7.1 -6.4-3.4 -6.4 3.4 1.2-7.1 -5.1-5 7.1-1z" fill="#ffe066"/>
+        <rect x="36" y="74" width="48" height="34" rx="16" fill="#0b5d3b"/>
+        <path d="M38 96 L82 96 L91 121 Q60 130 29 121Z" fill="#2b3a55"/>
+        <path d="M60 80 l3.2 6.5 7.1 1 -5.1 5 1.2 7.1 -6.4-3.4 -6.4 3.4 1.2-7.1 -5.1-5 7.1-1z" fill="#ffe066"/>
       </g>
       <g class="part p-arm-r"><g class="wave">
         <path d="M82 82 Q100 72 104 54" stroke="#0b5d3b" stroke-width="13" stroke-linecap="round" fill="none"/>
@@ -645,12 +649,16 @@ footer a:hover{color:var(--ink)}
       </g></g>
       <g class="part p-head">
         <circle cx="60" cy="46" r="27" fill="#ffd9bd"/>
-        <path d="M33 44 Q34 16 60 16 Q87 16 87 46 Q87 32 74 30 Q60 40 44 31 Q34 34 33 44Z" fill="#2b2118"/>
-        <circle cx="50" cy="48" r="3" fill="#111"/>
-        <circle cx="70" cy="48" r="3" fill="#111"/>
-        <path d="M53 58 Q60 64 67 58" stroke="#111" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-        <circle cx="42" cy="56" r="4.5" fill="#ffb3a0" opacity=".75"/>
-        <circle cx="78" cy="56" r="4.5" fill="#ffb3a0" opacity=".75"/>
+        <path d="M33 46 C32 24 44 14 60 14 C76 14 88 24 87 46 C84 34 78 30 72 33 C68 27 60 26 55 31 C47 27 38 33 33 46Z" fill="#33241a"/>
+        <path d="M34 40 Q31 66 36 90 Q40 94 42 88 Q39 62 41 44Z" fill="#33241a"/>
+        <path d="M86 40 Q89 66 84 90 Q80 94 78 88 Q81 62 79 44Z" fill="#33241a"/>
+        <path d="M82 24 l1.8 3.8 4.2.6 -3 3 .7 4.1 -3.7-2 -3.7 2 .7-4.1 -3-3 4.2-.6z" fill="#ff8fab"/>
+        <circle cx="50" cy="49" r="3" fill="#111"/>
+        <circle cx="70" cy="49" r="3" fill="#111"/>
+        <path d="M45.5 45.5 l-3-2.2 M74.5 45.5 l3-2.2" stroke="#111" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M54 59 Q60 64.5 66 59" stroke="#d65a76" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+        <circle cx="43" cy="57" r="4.8" fill="#ffb3a0" opacity=".8"/>
+        <circle cx="77" cy="57" r="4.8" fill="#ffb3a0" opacity=".8"/>
       </g>
       <g class="part p-star">
         <path d="M98 18 l2.4 5 5.5.8 -4 3.9.9 5.5 -4.8-2.6 -4.9 2.6.9-5.5 -4-3.9 5.5-.8z" fill="#ffe066"/>
